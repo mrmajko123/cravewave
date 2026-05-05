@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Burgers - CraveWave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Simple Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-wave-square"></i></span>
+                <span class="logo-text">CraveWave</span>
+            </a>
+            <div class="nav-actions">
+                <button class="icon-btn cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge">2</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Restaurant Hero -->
+    <div class="restaurant-hero">
+        <img src="file:///C:/Users/Smorn/.gemini/antigravity/brain/b5d46553-be9d-4b43-b968-11be9fbb0031/restaurant_burger_1778007636454.png" alt="Hero" class="restaurant-hero-img">
+        <div class="rest-page-info">
+            <img src="file:///C:/Users/Smorn/.gemini/antigravity/brain/b5d46553-be9d-4b43-b968-11be9fbb0031/menu_burger_classic_1778008954772.png" alt="Logo" class="rest-page-logo">
+            <div class="rest-page-details">
+                <h1>Neon Burgers</h1>
+                <div class="rest-page-meta">
+                    <span><i class="fa-solid fa-star"></i> 4.8 (500+ ratings)</span>
+                    <span><i class="fa-solid fa-moped"></i> Free Delivery</span>
+                    <span><i class="fa-regular fa-clock"></i> 20-30 min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Nav -->
+    <nav class="menu-nav">
+        <ul>
+            <li><a href="#popular" class="active">Popular</a></li>
+            <li><a href="#burgers">Burgers</a></li>
+            <li><a href="#sides">Sides</a></li>
+            <li><a href="#drinks">Drinks</a></li>
+        </ul>
+    </nav>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="popular">
+        <h2>Popular Items</h2>
+        <div class="menu-grid">
+            <div class="menu-item fade-in-element">
+                <div class="item-info">
+                    <h3 class="item-name">The Neon Classic</h3>
+                    <p class="item-desc">Our signature double cheeseburger with house sauce, lettuce, tomato, and pickles.</p>
+                    <div class="item-price">$12.99</div>
+                    <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <img src="file:///C:/Users/Smorn/.gemini/antigravity/brain/b5d46553-be9d-4b43-b968-11be9fbb0031/menu_burger_classic_1778008954772.png" alt="Classic" class="item-img">
+            </div>
+
+            <div class="menu-item fade-in-element">
+                <div class="item-info">
+                    <h3 class="item-name">Spicy Inferno</h3>
+                    <p class="item-desc">Crispy chicken patty dipped in our secret hot sauce with pepper jack cheese.</p>
+                    <div class="item-price">$13.99</div>
+                    <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <!-- Fallback icon since image generation failed -->
+                <div class="item-img" style="background: var(--bg-panel-hover); display: flex; justify-content: center; align-items: center; font-size: 2rem; color: var(--accent-primary); border-radius: var(--border-radius-sm);"><i class="fa-solid fa-pepper-hot"></i></div>
+            </div>
+
+            <div class="menu-item fade-in-element">
+                <div class="item-info">
+                    <h3 class="item-name">Loaded Neon Fries</h3>
+                    <p class="item-desc">Crispy fries smothered in melted cheese, bacon crumbles, and scallions.</p>
+                    <div class="item-price">$7.99</div>
+                    <button class="add-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="item-img" style="background: var(--bg-panel-hover); display: flex; justify-content: center; align-items: center; font-size: 2rem; color: #f1c40f; border-radius: var(--border-radius-sm);"><i class="fa-solid fa-bowl-food"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CraveWave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

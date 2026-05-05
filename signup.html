@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CraveWave</title>
+    <meta name="description" content="Create your free CraveWave account and start ordering from the best restaurants near you.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { background-color: var(--bg-main); }
+        .auth-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+        .auth-bg-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; }
+        .auth-bg-blob.b1 { width: 500px; height: 500px; background: #00D2D3; top: -150px; left: -100px; }
+        .auth-bg-blob.b2 { width: 400px; height: 400px; background: #FF4757; bottom: -120px; right: -80px; }
+
+        .auth-page { min-height: 100vh; display: flex; }
+        .auth-left { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 4rem; }
+        .auth-right {
+            flex: 1; display: none;
+            background: linear-gradient(135deg, rgba(0,210,211,0.1), rgba(255,71,87,0.08));
+            border-left: 1px solid rgba(255,255,255,0.05);
+            align-items: center; justify-content: center; flex-direction: column;
+            gap: 1.5rem; padding: 3rem; text-align: center;
+        }
+        @media (min-width: 900px) { .auth-right { display: flex; } }
+        .auth-right h2 { font-size: 2.5rem; font-weight: 800; }
+        .auth-right p { color: var(--text-secondary); max-width: 300px; font-size: 1rem; }
+
+        .perk-list { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
+        .perk-list li { display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem; }
+        .perk-list i { color: var(--accent-secondary); font-size: 1rem; width: 20px; }
+
+        .auth-container {
+            width: 100%; max-width: 460px;
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 24px; padding: 2.5rem;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+        .auth-logo { display: flex; align-items: center; gap: 0.6rem; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 2rem; text-decoration: none; }
+        .auth-logo i { color: var(--accent-secondary); }
+        .auth-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .auth-subtitle { color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem; }
+        .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+
+        .input-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        .input-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-wrap i.pre-icon { position: absolute; left: 1rem; color: var(--text-secondary); font-size: 0.9rem; pointer-events: none; }
+        .input-wrap input {
+            width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem;
+            background: var(--bg-main); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px; color: var(--text-primary);
+            font-family: var(--font-main); font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-wrap input:focus { outline: none; border-color: var(--accent-secondary); box-shadow: 0 0 0 3px rgba(0,210,211,0.12); }
+        .input-wrap .toggle-pw { position: absolute; right: 1rem; background: none; color: var(--text-secondary); cursor: pointer; font-size: 0.9rem; transition: color 0.2s; }
+        .input-wrap .toggle-pw:hover { color: var(--text-primary); }
+
+        .strength-bar-wrap { height: 4px; background: rgba(255,255,255,0.06); border-radius: 4px; margin-top: 0.4rem; overflow: hidden; }
+        .strength-bar { height: 100%; border-radius: 4px; width: 0; transition: width 0.3s, background 0.3s; }
+        .strength-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.3rem; }
+
+        .terms-check { display: flex; align-items: flex-start; gap: 0.8rem; margin-top: 0.5rem; }
+        .terms-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-primary); flex-shrink: 0; margin-top: 2px; }
+        .terms-check label { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+        .terms-check a { color: var(--accent-secondary); font-weight: 600; }
+
+        .auth-btn {
+            width: 100%; padding: 1rem; border-radius: 50px;
+            background: linear-gradient(135deg, #00D2D3, #FF4757);
+            color: white; font-weight: 700; font-size: 1rem;
+            border: none; cursor: pointer; margin-top: 0.5rem;
+            box-shadow: 0 4px 20px rgba(0,210,211,0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,210,211,0.35); }
+
+        .auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; color: var(--text-secondary); font-size: 0.85rem; }
+        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+
+        .social-auth { display: flex; gap: 0.8rem; }
+        .social-auth-btn {
+            flex: 1; padding: 0.7rem; border-radius: 10px;
+            background: var(--bg-main); border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-primary); font-family: var(--font-main);
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .social-auth-btn:hover { background: var(--bg-panel-hover); border-color: rgba(255,255,255,0.15); }
+        .fab.fa-google { color: #EA4335; }
+        .fab.fa-apple { color: #fff; }
+
+        .auth-links { margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary); }
+        .auth-links a { color: var(--accent-secondary); font-weight: 600; text-decoration: none; }
+        .error-msg { color: #FF4757; font-size: 0.85rem; display: none; padding: 0.6rem 1rem; background: rgba(255,71,87,0.1); border-radius: 8px; border: 1px solid rgba(255,71,87,0.2); }
+        .error-msg.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="auth-bg">
+        <div class="auth-bg-blob b1"></div>
+        <div class="auth-bg-blob b2"></div>
+    </div>
+
+    <div class="auth-page">
+        <!-- LEFT: Form -->
+        <div class="auth-left">
+            <div class="auth-container">
+                <a href="index.html" class="auth-logo"><i class="fa-solid fa-wave-square"></i> CraveWave</a>
+                <h1 class="auth-title">Create account 🎉</h1>
+                <p class="auth-subtitle">Get your first 3 deliveries free. No credit card required.</p>
+
+                <div class="error-msg" id="errorMsg"></div>
+
+                <form class="auth-form" id="signupForm" novalidate>
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-user pre-icon"></i>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-envelope pre-icon"></i>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock pre-icon"></i>
+                            <input type="password" id="password" placeholder="Create a strong password" required>
+                            <button type="button" class="toggle-pw" id="togglePw"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                        <div class="strength-bar-wrap"><div class="strength-bar" id="strengthBar"></div></div>
+                        <div class="strength-label" id="strengthLabel">Enter a password</div>
+                    </div>
+                    <div class="terms-check">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+
+                <div class="auth-divider">or sign up with</div>
+                <div class="social-auth">
+                    <button class="social-auth-btn"><i class="fab fa-google"></i> Google</button>
+                    <button class="social-auth-btn"><i class="fab fa-apple"></i> Apple</button>
+                </div>
+                <div class="auth-links">Already have an account? <a href="login.html">Log in</a></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Perks -->
+        <div class="auth-right">
+            <i class="fa-solid fa-wave-square" style="font-size:5rem;color:var(--accent-secondary);"></i>
+            <h2>Why <span style="color:var(--accent-secondary);">CraveWave?</span></h2>
+            <ul class="perk-list">
+                <li><i class="fa-solid fa-rocket"></i> Ultra-fast delivery — avg 15 minutes</li>
+                <li><i class="fa-solid fa-gift"></i> 3 free deliveries when you sign up</li>
+                <li><i class="fa-solid fa-star"></i> 500+ premium restaurants to choose from</li>
+                <li><i class="fa-solid fa-shield-halved"></i> Safe & secure payments</li>
+                <li><i class="fa-solid fa-clock-rotate-left"></i> Easy reorder with one tap</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle
+        document.getElementById('togglePw').addEventListener('click', function() {
+            const pw = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (pw.type === 'password') { pw.type = 'text'; icon.className = 'fa-solid fa-eye-slash'; }
+            else { pw.type = 'password'; icon.className = 'fa-solid fa-eye'; }
+        });
+
+        // Password strength
+        document.getElementById('password').addEventListener('input', function() {
+            const val = this.value;
+            const bar = document.getElementById('strengthBar');
+            const label = document.getElementById('strengthLabel');
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const levels = [
+                { w: '0%', bg: 'transparent', txt: 'Enter a password' },
+                { w: '25%', bg: '#FF4757', txt: 'Weak' },
+                { w: '50%', bg: '#ffa502', txt: 'Fair' },
+                { w: '75%', bg: '#00D2D3', txt: 'Good' },
+                { w: '100%', bg: '#2ed573', txt: 'Strong 💪' },
+            ];
+            const l = levels[score];
+            bar.style.width = l.w; bar.style.background = l.bg; label.textContent = l.txt;
+        });
+
+        // Form submit
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pw = document.getElementById('password').value.trim();
+            const terms = document.getElementById('terms').checked;
+            const err = document.getElementById('errorMsg');
+
+            if (!name || !email || !pw) { err.textContent = 'Please fill in all fields.'; err.classList.add('show'); return; }
+            if (!email.includes('@')) { err.textContent = 'Please enter a valid email address.'; err.classList.add('show'); return; }
+            if (pw.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return; }
+            if (!terms) { err.textContent = 'You must agree to the Terms of Service.'; err.classList.add('show'); return; }
+            err.classList.remove('show');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

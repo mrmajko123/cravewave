@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveWave - Premium Food Delivery</title>
+    <meta name="description" content="Discover and order from the best premium restaurants near you. Fast delivery, extraordinary taste.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- CART SIDEBAR OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Your Order</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty"><i class="fa-solid fa-bowl-food"></i><p>Your cart is empty</p><small>Add items from a restaurant to get started</small></div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+            <a href="restaurant.html" class="primary-btn cart-checkout-btn">Go to Checkout</a>
+        </div>
+    </aside>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-wave-square"></i></span>
+                <span class="logo-text">CraveWave</span>
+            </a>
+
+            <div class="nav-location">
+                <div class="location-btn" id="locationDropdownBtn">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Delivery to: <strong id="currentAddress">Enter address</strong></span>
+                    <i class="fa-solid fa-chevron-down small-icon"></i>
+                </div>
+                <div class="location-dropdown glass-panel" id="locationDropdown">
+                    <div class="dropdown-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="dropdownAddressInput" placeholder="Add new address..." />
+                        <button id="dropdownAddressSubmit"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div id="savedAddressList">
+                        <!-- Saved addresses rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="navSearchInput" placeholder="Search restaurants, cuisines, dishes...">
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn cart-btn" id="openCartBtn" title="View cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <a href="login.html" class="login-btn">Log In</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-text-block">
+                <div class="badge-pill">🚀 Free delivery on your first 3 orders</div>
+                <h1 class="hero-title">Craving something <span class="highlight">Extraordinary?</span></h1>
+                <p class="hero-subtitle">Experience the finest restaurants delivered to your doorstep with our ultra-fast premium delivery service.</p>
+
+                <!-- Hero Address Input with dropdown -->
+                <div class="hero-search-large" id="heroAddressWrap">
+                    <i class="fa-solid fa-location-arrow"></i>
+                    <input type="text" id="heroAddressInput" placeholder="Enter your delivery address" autocomplete="off">
+                    <button class="primary-btn" id="heroFindFoodBtn">Find Food</button>
+                    <!-- Address suggestions dropdown -->
+                    <div class="hero-address-dropdown glass-panel" id="heroAddressDropdown"></div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">Restaurants</span></div>
+                    <div class="stat-item"><span class="stat-number">15m</span><span class="stat-label">Avg. Delivery</span></div>
+                    <div class="stat-item"><span class="stat-number">4.9★</span><span class="stat-label">Rating</span></div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE MAP replacing the floating image -->
+            <div class="hero-image-block">
+                <div class="map-container glass-panel">
+                    <div id="heroMap"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Explore Cuisines</h2>
+                <div class="slider-controls">
+                    <button class="control-btn" id="catScrollLeft" title="Scroll left"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="control-btn" id="catScrollRight" title="Scroll right"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="categories-slider" id="categoriesSlider">
+                <div class="category-card active" data-category="all"><div class="cat-icon"><i class="fa-solid fa-table-cells-large"></i></div><span>All</span></div>
+                <div class="category-card" data-category="burgers"><div class="cat-icon"><i class="fa-solid fa-burger"></i></div><span>Burgers</span></div>
+                <div class="category-card" data-category="pizza"><div class="cat-icon"><i class="fa-solid fa-pizza-slice"></i></div><span>Pizza</span></div>
+                <div class="category-card" data-category="asian"><div class="cat-icon"><i class="fa-solid fa-bowl-rice"></i></div><span>Asian</span></div>
+                <div class="category-card" data-category="vegan"><div class="cat-icon"><i class="fa-solid fa-leaf"></i></div><span>Vegan</span></div>
+                <div class="category-card" data-category="desserts"><div class="cat-icon"><i class="fa-solid fa-ice-cream"></i></div><span>Desserts</span></div>
+                <div class="category-card" data-category="coffee"><div class="cat-icon"><i class="fa-solid fa-mug-hot"></i></div><span>Coffee</span></div>
+                <div class="category-card" data-category="chicken"><div class="cat-icon"><i class="fa-solid fa-drumstick-bite"></i></div><span>Chicken</span></div>
+                <div class="category-card" data-category="seafood"><div class="cat-icon"><i class="fa-solid fa-fish"></i></div><span>Seafood</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Restaurants Section -->
+    <section class="restaurants-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 id="restaurantSectionTitle">Popular Near You</h2>
+                <a href="#" class="view-all" id="viewAllBtn">View all <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="restaurants-grid" id="restaurantsGrid">
+                <!-- Injected by JS -->
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <p>No restaurants found in this category.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Section -->
+    <section class="promo-section">
+        <div class="section-container">
+            <div class="promo-banner glass-panel">
+                <div class="promo-text">
+                    <h2>Get the CraveWave App</h2>
+                    <p>Track your orders in real-time, get exclusive deals, and more.</p>
+                    <div class="app-buttons">
+                        <a href="https://apps.apple.com" target="_blank" class="app-btn"><i class="fa-brands fa-apple"></i> App Store</a>
+                        <a href="https://play.google.com" target="_blank" class="app-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
+                    </div>
+                </div>
+                <div class="promo-visual">
+                    <i class="fa-solid fa-mobile-screen-button floating-phone"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="section-container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-wave-square"></i></span>
+                    <span class="logo-text">CraveWave</span>
+                </a>
+                <p>The ultimate premium food delivery experience. Fast, fresh, and extraordinary.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Discover</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="#" onclick="alert('Investor relations coming soon!'); return false;">Investors</a>
+                    <a href="#" onclick="alert('Blog coming soon!'); return false;">Blog</a>
+                </div>
+                <div class="link-column">
+                    <h4>Partner with us</h4>
+                    <a href="#" onclick="alert('Restaurant partner portal coming soon!'); return false;">For Restaurants</a>
+                    <a href="#" onclick="alert('Courier signup coming soon!'); return false;">For Couriers</a>
+                    <a href="#" onclick="alert('Corporate plans coming soon!'); return false;">Corporate</a>
+                </div>
+                <div class="link-column">
+                    <h4>Support</h4>
+                    <a href="#" onclick="alert('Help center coming soon!'); return false;">Help Center</a>
+                    <a href="#" onclick="alert('Terms of service coming soon!'); return false;">Terms of Service</a>
+                    <a href="#" onclick="alert('Privacy policy coming soon!'); return false;">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CraveWave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
